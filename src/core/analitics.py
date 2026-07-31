@@ -21,11 +21,20 @@ def df_describe(df: DataFrame):
         stats_results[col] = describe(values)
 
     report = []
-    for nut, d in stats_results.items():
-        report.append(f"{nut.upper()}:")
-        for k, v in d.items():
-            report.append(f"\t\t{k}: {v:.2f}")
+    try:
+        for nut, d in stats_results.items():
+            report.append(f"{nut.upper()}:")
+            for k, v in d.items():
+                display_val = v
+                if isinstance(v, float):
+                    display_val = format(v, ".2f")
+                report.append(f"\t{k}: {display_val}")
 
+    except Exception:
+        print("Error", nut, d)
+        
     with open("reports/describe.txt", "w", encoding="utf-8") as f:
-        f.writelines(report)
+        f.write("\n".join(report))
     print("Статистика сохранена в reports/describe.txt")
+    
+    return report

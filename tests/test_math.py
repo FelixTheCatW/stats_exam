@@ -1,4 +1,5 @@
-from src.core.data_loader import df_describe, load_mfp
+from src.core.analitics import df_describe
+from src.core.data_loader import load_mfp
 
 
 def test_init():
@@ -6,4 +7,5 @@ def test_init():
     pass
     
 def test_describe():
-    df_describe(load_mfp())
+    report = df_describe(load_mfp())
+    
