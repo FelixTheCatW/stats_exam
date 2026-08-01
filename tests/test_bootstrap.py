@@ -46,7 +46,7 @@ def test_bootstrap():
     plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.savefig(REPORTS_DIR / "bootstrap_hist.png")
+    plt.savefig("reports/bootstrap_hist.png")
     plt.close()
 
     # Зависимость ширины CI от размера выборки
@@ -64,7 +64,7 @@ def test_bootstrap():
     plt.title("Зависимость ширины доверительного интервала от размера выборки")
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.savefig(REPORTS_DIR / "ci_width_vs_n.png")
+    plt.savefig("reports/ci_width_vs_n.png")
     plt.close()
 
     # Сохраняем отчёт

@@ -39,3 +39,60 @@ def df_describe(df: DataFrame):
     print("Статистика сохранена в reports/describe.txt")
 
     return stats_results
+
+
+def cov_sample(x_values, y_values) -> float:
+
+    # Проверяем, что массивы имеют одинаковую длину.
+    if len(x_values) != len(y_values):
+        raise ValueError("cov_sample: lengths differ")
+
+    # TODO: посчитайте количество пар.
+    n = len(x_values)
+
+    # Для ковариации нужно минимум 2 пары.
+    if n < 2:
+        raise ValueError("cov_sample: need >= 2")
+
+    # TODO: посчитайте среднее x.
+    mx = mean(x_values)
+
+    # TODO: посчитайте среднее y.
+    my = mean(y_values)
+
+    # Создаём переменную для суммы произведений отклонений.
+    deviation_product_sum = 0.0
+
+    # zip(x_values, y_values) даёт пары xi, yi.
+    for xi, yi in zip(x_values, y_values):
+        # TODO: посчитайте произведение отклонений и добавьте к сумме.
+        deviation_product_sum += (xi - mx) * (yi - my)
+
+    # TODO: разделите на n - 1.
+    result = deviation_product_sum / (n - 1)
+
+    # Возвращаем результат.
+    return result
+
+
+def corr_pearson(x_values, y_values) -> float:
+
+    # TODO: посчитайте стандартное отклонение x.
+    sx = std_sample(x_values)
+
+    # TODO: посчитайте стандартное отклонение y.
+    sy = std_sample(y_values)
+
+    # Если одно из стандартных отклонений равно 0,
+    # корреляция не определена.
+    if sx == 0 or sy == 0:
+        raise ValueError("corr_pearson: std is zero")
+
+    # TODO: посчитайте ковариацию.
+    covariance = cov_sample(x_values, y_values)
+
+    # TODO: разделите ковариацию на произведение стандартных отклонений.
+    result = covariance / (sx * sy)
+
+    # Возвращаем корреляцию.
+    return result
