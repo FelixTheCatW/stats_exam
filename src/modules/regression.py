@@ -1,8 +1,8 @@
 import matplotlib.pyplot as plt
 
-from src.core.bootstrap import *
 from src.core.data_loader import load_mfp
 from src.core.probability import *
+from src.core.regression import *
 from src.core.stats import *
 
 
@@ -70,3 +70,69 @@ def regression(df):
     print(
         "Регрессионный анализ сохранён в reports/regression.txt и reports/regression.png, остатки в reports/residuals.png"
     )
+
+def save_regression_plot(x, y, y_hat, path):
+    """
+    Сохраняет scatter plot с линией регрессии.
+
+    Параметры:
+        x: список значений признака (например, белки)
+        y: список фактических значений (калории)
+        y_hat: список предсказанных значений (линия регрессии)
+        path: путь для сохранения (строка или Path)
+    """
+    import matplotlib.pyplot as plt
+    from pathlib import Path
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    plt.figure(figsize=(8, 6))
+    plt.scatter(x, y, alpha=0.5, s=10, label="Данные")
+    plt.plot(x, y_hat, color="red", linewidth=2, label="Линия регрессии")
+    plt.title("Линейная регрессия: калории ~ белки")
+    plt.xlabel("Белки (г)")
+    plt.ylabel("Калории (ккал)")
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(path)
+    plt.close()
+    
+    
+def save_histogram(
+    values,
+    title: str,
+    xlabel: str,
+    path: str | Path,
+    bins: int = 20,
+    xlim: tuple = None,
+) -> None:
+    """
+    Сохраняет простую гистограмму без дополнительных линий (среднее, медиана, цель).
+
+    Параметры:
+        values: список/массив данных
+        title: заголовок графика
+        xlabel: подпись оси X
+        path: путь для сохранения
+        bins: количество столбцов гистограммы (по умолчанию 20)
+        xlim: кортеж (нижняя, верхняя) для обрезки оси X (опционально)
+    """
+    import matplotlib.pyplot as plt
+    from pathlib import Path
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    plt.figure(figsize=(8, 5))
+    plt.hist(values, bins=bins, color='skyblue', edgecolor='black', alpha=0.7)
+    plt.title(title)
+    plt.xlabel(xlabel)
+    plt.ylabel('Количество')
+    if xlim is not None:
+        plt.xlim(xlim)
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(path)
+    plt.close()
