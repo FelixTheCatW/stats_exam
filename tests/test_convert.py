@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 
-
-def test_json_to_parquet(
+# только ручной запуск 
+def json_to_parquet(
     input_data_path: str = "d:\\Downloads\\mfp-diaries.tsv\\mfp-diaries.tsv",
     output_parquet_path: str = "c:\\dev\\infomath-study\\data\\diaries.parquet",
 ) -> None:
