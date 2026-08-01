@@ -1,6 +1,10 @@
-from src.core.bayes import *
+import matplotlib.pyplot as plt
+
+from src.core.bootstrap import *
 from src.core.data_loader import load_mfp
 from src.core.probability import *
+from src.core.stats import *
+
 
 def test_bootstrap():
 
@@ -64,7 +68,7 @@ def test_bootstrap():
     plt.close()
 
     # Сохраняем отчёт
-    with open(REPORTS_DIR / "ci.txt", "w", encoding="utf-8") as f:
+    with open("reports/ci.txt", "w", encoding="utf-8") as f:
         f.write("ДОВЕРИТЕЛЬНЫЕ ИНТЕРВАЛЫ ДЛЯ СРЕДНЕЙ КАЛОРИЙНОСТИ\n")
         f.write("=" * 60 + "\n\n")
         f.write(f"Размер выборки: {n}\n")

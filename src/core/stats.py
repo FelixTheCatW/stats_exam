@@ -42,6 +42,18 @@ def median(values: list[float]) -> float:
         return (sorted_values[mid - 1] + sorted_values[mid]) / 2
 
 
+def sem(values) -> float:
+    """
+    Стандартная ошибка среднего (Standard Error of the Mean).
+    SEM = std_sample / sqrt(n)
+    """
+    n = len(values)
+    if n < 2:
+        raise ValueError("sem: need at least 2 values")
+    s = std_sample(values)
+    return s / (n**0.5)
+
+
 def mean(values: list[float]) -> float:
     """Среднее арифметическое. Требует непустой список."""
     if len(values) == 0:
