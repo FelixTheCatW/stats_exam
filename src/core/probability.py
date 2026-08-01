@@ -1,3 +1,5 @@
+import numpy as np
+import pandas as pd
 from pandas import DataFrame
 
 
@@ -47,3 +49,54 @@ def is_independent_by_counts(
     p_b = prob_event(df, event_b)
     p_a_and_b = (df[event_a] & df[event_b]).sum() / len(df)
     return abs(p_a_and_b - p_a * p_b) <= tol
+
+
+
+def permutation_test_conditional_probability(
+    df: pd.DataFrame, event_a: str, event_b: str, n_perm: int = 1000, seed: int = 42
+) -> dict:
+    """
+    Перестановочный тест для проверки значимости условной вероятности P(A|B).
+
+    Возвращает словарь:
+        observed: наблюдаемое P(A|B)
+        mean_perm: среднее P(A|B) по перестановкам
+        ci_low, ci_high: 95% доверительный интервал
+        p_value: двустороннее p-value (доля перестановок, где |P(A|shuffled_B) - mean_perm| >= |observed - mean_perm|)
+        n_perm: использованное число перестановок
+    """
+    # Наблюдаемое значение
+    p_obs = (df[event_a] & df[event_b]).sum() / df[event_b].sum()
+
+    # Подготовка массивов
+    A = df[event_a].values
+    B = df[event_b].values
+    np.random.seed(seed)
+
+    p_perm = []
+    for _ in range(n_perm):
+        shuffled_B = np.random.permutation(B)
+        mask = shuffled_B == 1
+        if np.sum(mask) > 0:
+            p_cond = np.mean(A[mask])
+        else:
+            p_cond = 0.0
+        p_perm.append(p_cond)
+
+    p_perm = np.array(p_perm)
+    mean_perm = np.mean(p_perm)
+    ci_low = np.percentile(p_perm, 2.5)
+    ci_high = np.percentile(p_perm, 97.5)
+
+    # Двустороннее p-value: доля перестановок, где |значение - mean| >= |observed - mean|
+    diff_obs = abs(p_obs - mean_perm)
+    p_value = np.mean(np.abs(p_perm - mean_perm) >= diff_obs)
+
+    return {
+        "observed": p_obs,
+        "mean_perm": mean_perm,
+        "ci_low": ci_low,
+        "ci_high": ci_high,
+        "p_value": p_value,
+        "n_perm": n_perm,
+    }
