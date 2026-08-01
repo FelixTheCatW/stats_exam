@@ -1,4 +1,4 @@
-from src.core.analitics import df_describe
+from src.core.analytics import df_describe
 from src.core.data_loader import load_mfp
 
 

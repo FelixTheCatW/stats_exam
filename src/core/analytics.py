@@ -4,7 +4,7 @@ _NUMBER_COLUMNS = None
 from src.core.stats import *
 
 
-def get_number_columns(df: DataFrame):
+def get_number_columns(df: DataFrame) -> list[str]:
     global _NUMBER_COLUMNS
     if _NUMBER_COLUMNS is None:
         _NUMBER_COLUMNS = df.select_dtypes(include="number").columns.tolist()
@@ -32,9 +32,10 @@ def df_describe(df: DataFrame):
 
     except Exception:
         print("Error", nut, d)
-        
+
     with open("reports/describe.txt", "w", encoding="utf-8") as f:
         f.write("\n".join(report))
+
     print("Статистика сохранена в reports/describe.txt")
-    
-    return report
+
+    return stats_results
