@@ -33,7 +33,7 @@ def test_hypothesis():
     d_cohen = cohens_d(weekdays, weekends)
 
     # 7. Сохраняем отчёт
-    with open(REPORTS_DIR / "ab_test.txt", "w", encoding="utf-8") as f:
+    with open("reports/ab_test.txt", "w", encoding="utf-8") as f:
         f.write("A/B ТЕСТ: БУДНИ vs ВЫХОДНЫЕ\n")
         f.write("="*60 + "\n\n")
         f.write(f"Размер выборки: будни = {len(weekdays)}, выходные = {len(weekends)}\n")
